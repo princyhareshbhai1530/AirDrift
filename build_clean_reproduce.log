@@ -1,0 +1,290 @@
+python 3.12.1
+09:26:05 INFO airdrift: === step download ===
+09:26:06 INFO airdrift: using existing P:\TMU SEM FALL\DS8002 ML\New folder\data\raw\beijing_multi_site_air_quality.zip
+09:26:06 INFO airdrift: extracted 16 files (14 CSV)
+09:26:16 INFO airdrift: wrote P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\data_provenance.json
+09:26:16 INFO airdrift: === step audit ===
+09:26:19 INFO airdrift: files=12 rows=420768 (published 420768) dup=0 missing_hours=0 problems=0
+09:26:19 INFO airdrift: === step features ===
+09:26:22 INFO airdrift: model table: 350772 grid rows; eligible {'primary': {'development': 281907, 'final_validation': 48872}, 'strict_latency': {'development': 281353, 'final_validation': 48731}}
+09:26:22 INFO airdrift: === step tests ===
+................................s............................            [100%]
+60 passed, 1 skipped in 6.95s
+09:26:31 INFO airdrift: === step analysis ===
+09:26:32 INFO airdrift: persistence analysis: 330779 usable examples, 7 tables
+
+=== PM2.5 by period ===
+      comparison                         period      n   mean  median   p90   p99  share_ge_150  share_ge_250
+     same season                   Jan-Jun 2014  50840 90.553    67.0 198.0 410.0         0.183         0.055
+     same season                   Jan-Jun 2015  51203 77.216    56.0 175.0 313.0         0.145         0.032
+     same season      Jan-Jun 2016 (validation)  51343 63.699    42.0 145.0 335.0         0.094         0.028
+H2-B2 full years older year (Mar 2013-Feb 2014) 103367 86.663    63.0 196.0 370.0         0.180         0.050
+H2-B2 full years      newer year (Jan-Dec 2015) 102993 79.627    52.0 188.0 394.0         0.153         0.050
+
+=== Shift relative to the reference period (in reference standard deviations) ===
+period    Jan-Jun 2014  Jan-Jun 2015  newer year (Jan-Dec 2015)
+variable                                                       
+PM2.5            0.384         0.207                      0.105
+PM10             0.394         0.239                      0.091
+SO2              1.106         0.328                      0.422
+NO2              0.476         0.185                      0.188
+CO               0.365         0.218                      0.160
+O3               0.129         0.063                      0.131
+TEMP             0.065         0.069                      0.047
+PRES             0.072         0.088                      0.121
+DEWP             0.231         0.080                      0.087
+RAIN             0.043         0.023                      0.028
+WSPM             0.309         0.109                      0.138
+
+Saved 2 CSV files to P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI and 3 figures to P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures
+
+=== H1: protocol C and protocol R (seed 0) per origin ===
+    origin protocol  n_validation  n_train_pool  n_purged  min_train_rows_per_station  n_refit_pool  n_future  train_budget_ok
+2014-07-01        C          7538        125904       261                       10229        133703      7559             True
+2014-07-01        R          7785        123548      2370                        9901        133703      7559             True
+2014-10-01        C          7648        150638       553                       12111        158839      7511             True
+2014-10-01        R          7625        148947      2267                       12006        158839      7511             True
+2015-01-01        C          6834        175378       763                       14154        182975      7674             True
+2015-01-01        R          7691        173006      2278                       13980        182975      7674             True
+2015-04-01        C          7764        199593       563                       16185        207920      7246             True
+2015-04-01        R          7745        197816      2359                       16063        207920      7246             True
+2015-07-01        C          7521        224041       561                       18218        232123      7817             True
+2015-07-01        R          7610        222173      2340                       18049        232123      7817             True
+2015-10-01        C          7385        248863       780                       20303        257028      7389             True
+2015-10-01        R          7458        247289      2281                       20249        257028      7389             True
+
+H1 validation rows, C vs R (all seeds) per origin:
+                      min   max
+origin     protocol            
+2014-07-01 C         7538  7538
+           R         7331  7918
+2014-10-01 C         7648  7648
+           R         7625  7818
+2015-01-01 C         6834  6834
+           R         7552  7811
+2015-04-01 C         7764  7764
+           R         7546  7793
+2015-07-01 C         7521  7521
+           R         7552  7788
+2015-10-01 C         7385  7385
+           R         7458  7933
+
+H1 budget check: PASS (every training pool has >= 2334 rows per station)
+
+=== H2: evaluation rows and B1 windows ===
+                          part  n_rows  min_rows_per_station  needed_per_station   ok
+evaluation rows (Jan-Jun 2016)   48872                  3913                1667 True
+           B1 window: 3 months   24336                  1921                1834 True
+           B1 window: 6 months   49229                  3976                1834 True
+          B1 window: 12 months   98406                  8045                1834 True
+               B1 window: full  281647                 23026                1834 True
+
+=== H2-B2: 576 cells (station x month x 6-hour block) ===
+cells with < 35 rows: older 0, newer 0
+smallest cell: older 120, newer 135
+rows per B2 sample: 20,160 (planned 20,160)
+B2 check: PASS
+
+Saved 3 files to P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI
+09:26:36 INFO airdrift: === step tuning ===
+09:26:38 INFO airdrift: [primary] inner-train 232123 rows (purged 295), inner-val 49489 rows, eval subset 10000
+09:26:49 INFO airdrift: [primary] seed 0 done
+09:27:02 INFO airdrift: [primary] seed 1 done
+09:27:16 INFO airdrift: [primary] seed 2 done
+09:27:29 INFO airdrift: [primary] seed 3 done
+09:27:42 INFO airdrift: [primary] seed 4 done
+09:27:46 INFO airdrift: [strict_latency] inner-train 231734 rows (purged 295), inner-val 49324 rows, eval subset 10000
+09:27:58 INFO airdrift: [strict_latency] seed 0 done
+09:28:11 INFO airdrift: [strict_latency] seed 1 done
+09:28:24 INFO airdrift: [strict_latency] seed 2 done
+09:28:38 INFO airdrift: [strict_latency] seed 3 done
+09:28:50 INFO airdrift: [strict_latency] seed 4 done
+09:28:54 INFO airdrift: selected: {'primary': {'persistence': {}, 'ridge': {'alpha': 0.01}, 'tree': {'max_depth': 6, 'min_samples_leaf': 20}, 'knn': {'n_neighbors': 10, 'weights': 'distance'}}, 'strict_latency': {'persistence': {}, 'ridge': {'alpha': 0.01}, 'tree': {'max_depth': 6, 'min_samples_leaf': 40}, 'knn': {'n_neighbors': 25, 'weights': 'distance'}}}
+09:28:54 INFO airdrift: === step h1 ===
+09:29:12 INFO airdrift: [primary] origin 2014-07-01 seed 0: R->ridge(alpha=0.01) C->persistence
+09:29:28 INFO airdrift: [primary] origin 2014-07-01 seed 1: R->persistence C->persistence
+09:29:44 INFO airdrift: [primary] origin 2014-07-01 seed 2: R->persistence C->persistence
+09:29:59 INFO airdrift: [primary] origin 2014-07-01 seed 3: R->persistence C->persistence
+09:30:15 INFO airdrift: [primary] origin 2014-07-01 seed 4: R->ridge(alpha=0.01) C->persistence
+09:30:32 INFO airdrift: [primary] origin 2014-10-01 seed 0: R->ridge(alpha=0.01) C->ridge(alpha=0.01)
+09:30:48 INFO airdrift: [primary] origin 2014-10-01 seed 1: R->ridge(alpha=0.01) C->ridge(alpha=0.01)
+09:31:04 INFO airdrift: [primary] origin 2014-10-01 seed 2: R->persistence C->ridge(alpha=0.01)
+09:31:20 INFO airdrift: [primary] origin 2014-10-01 seed 3: R->persistence C->ridge(alpha=0.01)
+09:31:36 INFO airdrift: [primary] origin 2014-10-01 seed 4: R->persistence C->ridge(alpha=0.01)
+09:31:51 INFO airdrift: [primary] origin 2015-01-01 seed 0: R->persistence C->persistence
+09:32:07 INFO airdrift: [primary] origin 2015-01-01 seed 1: R->ridge(alpha=0.01) C->persistence
+09:32:23 INFO airdrift: [primary] origin 2015-01-01 seed 2: R->persistence C->persistence
+09:32:40 INFO airdrift: [primary] origin 2015-01-01 seed 3: R->ridge(alpha=0.01) C->persistence
+09:32:57 INFO airdrift: [primary] origin 2015-01-01 seed 4: R->persistence C->tree(max_depth=12,min_samples_leaf=80)
+09:33:17 INFO airdrift: [primary] origin 2015-04-01 seed 0: R->ridge(alpha=0.01) C->persistence
+09:33:34 INFO airdrift: [primary] origin 2015-04-01 seed 1: R->ridge(alpha=0.01) C->persistence
+09:33:52 INFO airdrift: [primary] origin 2015-04-01 seed 2: R->ridge(alpha=10) C->persistence
+09:34:10 INFO airdrift: [primary] origin 2015-04-01 seed 3: R->persistence C->persistence
+09:34:28 INFO airdrift: [primary] origin 2015-04-01 seed 4: R->ridge(alpha=0.01) C->persistence
+09:34:45 INFO airdrift: [primary] origin 2015-07-01 seed 0: R->ridge(alpha=0.01) C->persistence
+09:35:03 INFO airdrift: [primary] origin 2015-07-01 seed 1: R->persistence C->persistence
+09:35:20 INFO airdrift: [primary] origin 2015-07-01 seed 2: R->ridge(alpha=10) C->persistence
+09:35:38 INFO airdrift: [primary] origin 2015-07-01 seed 3: R->persistence C->persistence
+09:35:56 INFO airdrift: [primary] origin 2015-07-01 seed 4: R->persistence C->persistence
+09:36:13 INFO airdrift: [primary] origin 2015-10-01 seed 0: R->ridge(alpha=0.01) C->persistence
+09:36:31 INFO airdrift: [primary] origin 2015-10-01 seed 1: R->ridge(alpha=0.01) C->persistence
+09:36:48 INFO airdrift: [primary] origin 2015-10-01 seed 2: R->ridge(alpha=0.01) C->persistence
+09:37:06 INFO airdrift: [primary] origin 2015-10-01 seed 3: R->ridge(alpha=10) C->persistence
+09:37:24 INFO airdrift: [primary] origin 2015-10-01 seed 4: R->persistence C->persistence
+09:37:27 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_timeline.png
+09:37:27 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_validation_vs_future.png
+09:37:28 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_selection_frequency.png
+09:37:28 INFO airdrift: === step h2 ===
+09:37:30 INFO airdrift: [B1 primary] 3m natural seed=None n=24336
+09:37:31 INFO airdrift: [B1 primary] 3m capped seed=0 n=22000
+09:37:32 INFO airdrift: [B1 primary] 3m capped seed=1 n=22000
+09:37:33 INFO airdrift: [B1 primary] 3m capped seed=2 n=22000
+09:37:33 INFO airdrift: [B1 primary] 3m capped seed=3 n=22000
+09:37:34 INFO airdrift: [B1 primary] 3m capped seed=4 n=22000
+09:37:36 INFO airdrift: [B1 primary] 6m natural seed=None n=49229
+09:37:37 INFO airdrift: [B1 primary] 6m capped seed=0 n=22000
+09:37:38 INFO airdrift: [B1 primary] 6m capped seed=1 n=22000
+09:37:38 INFO airdrift: [B1 primary] 6m capped seed=2 n=22000
+09:37:39 INFO airdrift: [B1 primary] 6m capped seed=3 n=22000
+09:37:40 INFO airdrift: [B1 primary] 6m capped seed=4 n=22000
+09:37:44 INFO airdrift: [B1 primary] 12m natural seed=None n=98406
+09:37:45 INFO airdrift: [B1 primary] 12m capped seed=0 n=22000
+09:37:46 INFO airdrift: [B1 primary] 12m capped seed=1 n=22000
+09:37:47 INFO airdrift: [B1 primary] 12m capped seed=2 n=22000
+09:37:48 INFO airdrift: [B1 primary] 12m capped seed=3 n=22000
+09:37:49 INFO airdrift: [B1 primary] 12m capped seed=4 n=22000
+09:37:58 INFO airdrift: [B1 primary] full natural seed=None n=281647
+09:37:59 INFO airdrift: [B1 primary] full capped seed=0 n=22000
+09:38:00 INFO airdrift: [B1 primary] full capped seed=1 n=22000
+09:38:01 INFO airdrift: [B1 primary] full capped seed=2 n=22000
+09:38:01 INFO airdrift: [B1 primary] full capped seed=3 n=22000
+09:38:02 INFO airdrift: [B1 primary] full capped seed=4 n=22000
+09:38:11 INFO airdrift: [B2 primary] seed 0 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:38:14 INFO airdrift: [B2 primary] seed 1 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:38:16 INFO airdrift: [B2 primary] seed 2 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:38:19 INFO airdrift: [B2 primary] seed 3 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:38:21 INFO airdrift: [B2 primary] seed 4 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:38:24 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h2_b1_windows.png
+09:38:25 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h2_b2_paired_differences.png
+09:38:25 INFO airdrift: === step curves ===
+09:38:27 INFO airdrift: seed 0 n=5000 done
+09:38:27 INFO airdrift: seed 0 n=20000 done
+09:38:28 INFO airdrift: seed 0 n=60000 done
+09:38:29 INFO airdrift: seed 0 n=110000 done
+09:38:29 INFO airdrift: seed 1 n=5000 done
+09:38:29 INFO airdrift: seed 1 n=20000 done
+09:38:30 INFO airdrift: seed 1 n=60000 done
+09:38:31 INFO airdrift: seed 1 n=110000 done
+09:38:31 INFO airdrift: seed 2 n=5000 done
+09:38:31 INFO airdrift: seed 2 n=20000 done
+09:38:32 INFO airdrift: seed 2 n=60000 done
+09:38:32 INFO airdrift: seed 2 n=110000 done
+09:38:33 INFO airdrift: seed 3 n=5000 done
+09:38:33 INFO airdrift: seed 3 n=20000 done
+09:38:33 INFO airdrift: seed 3 n=60000 done
+09:38:34 INFO airdrift: seed 3 n=110000 done
+09:38:34 INFO airdrift: seed 4 n=5000 done
+09:38:34 INFO airdrift: seed 4 n=20000 done
+09:38:35 INFO airdrift: seed 4 n=60000 done
+09:38:36 INFO airdrift: seed 4 n=110000 done
+09:38:37 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\learning_curves.png
+09:38:37 INFO airdrift: === step diagnostics ===
+09:38:45 INFO airdrift: diagnostics written
+09:38:46 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_error_vs_delta.png
+09:38:47 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_ridge_coef_paths.png
+09:38:47 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_tree_complexity.png
+09:38:47 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_knn_distances.png
+09:38:47 INFO airdrift: === step sensitivity ===
+09:38:50 INFO airdrift: [B1 strict_latency] 3m natural seed=None n=24254
+09:38:51 INFO airdrift: [B1 strict_latency] 3m capped seed=0 n=22000
+09:38:51 INFO airdrift: [B1 strict_latency] 3m capped seed=1 n=22000
+09:38:52 INFO airdrift: [B1 strict_latency] 3m capped seed=2 n=22000
+09:38:53 INFO airdrift: [B1 strict_latency] 3m capped seed=3 n=22000
+09:38:54 INFO airdrift: [B1 strict_latency] 3m capped seed=4 n=22000
+09:38:56 INFO airdrift: [B1 strict_latency] 6m natural seed=None n=49068
+09:38:56 INFO airdrift: [B1 strict_latency] 6m capped seed=0 n=22000
+09:38:57 INFO airdrift: [B1 strict_latency] 6m capped seed=1 n=22000
+09:38:58 INFO airdrift: [B1 strict_latency] 6m capped seed=2 n=22000
+09:38:59 INFO airdrift: [B1 strict_latency] 6m capped seed=3 n=22000
+09:39:00 INFO airdrift: [B1 strict_latency] 6m capped seed=4 n=22000
+09:39:03 INFO airdrift: [B1 strict_latency] 12m natural seed=None n=98080
+09:39:04 INFO airdrift: [B1 strict_latency] 12m capped seed=0 n=22000
+09:39:04 INFO airdrift: [B1 strict_latency] 12m capped seed=1 n=22000
+09:39:05 INFO airdrift: [B1 strict_latency] 12m capped seed=2 n=22000
+09:39:06 INFO airdrift: [B1 strict_latency] 12m capped seed=3 n=22000
+09:39:07 INFO airdrift: [B1 strict_latency] 12m capped seed=4 n=22000
+09:39:16 INFO airdrift: [B1 strict_latency] full natural seed=None n=281097
+09:39:17 INFO airdrift: [B1 strict_latency] full capped seed=0 n=22000
+09:39:18 INFO airdrift: [B1 strict_latency] full capped seed=1 n=22000
+09:39:19 INFO airdrift: [B1 strict_latency] full capped seed=2 n=22000
+09:39:20 INFO airdrift: [B1 strict_latency] full capped seed=3 n=22000
+09:39:20 INFO airdrift: [B1 strict_latency] full capped seed=4 n=22000
+09:39:29 INFO airdrift: [B2 strict_latency] seed 0 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:39:32 INFO airdrift: [B2 strict_latency] seed 1 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:39:34 INFO airdrift: [B2 strict_latency] seed 2 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:39:37 INFO airdrift: [B2 strict_latency] seed 3 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:39:39 INFO airdrift: [B2 strict_latency] seed 4 rows/sample={'older': 20160, 'middle': 20160, 'newer': 20160}
+09:40:02 INFO airdrift: [strict_latency] origin 2014-07-01 seed 0: R->ridge(alpha=0.01) C->persistence
+09:40:21 INFO airdrift: [strict_latency] origin 2014-07-01 seed 1: R->persistence C->persistence
+09:40:39 INFO airdrift: [strict_latency] origin 2014-07-01 seed 2: R->persistence C->persistence
+09:40:57 INFO airdrift: [strict_latency] origin 2014-07-01 seed 3: R->persistence C->persistence
+09:41:15 INFO airdrift: [strict_latency] origin 2014-07-01 seed 4: R->ridge(alpha=0.01) C->persistence
+09:41:33 INFO airdrift: [strict_latency] origin 2014-10-01 seed 0: R->ridge(alpha=0.01) C->ridge(alpha=0.01)
+09:41:51 INFO airdrift: [strict_latency] origin 2014-10-01 seed 1: R->ridge(alpha=0.01) C->ridge(alpha=0.01)
+09:42:08 INFO airdrift: [strict_latency] origin 2014-10-01 seed 2: R->persistence C->ridge(alpha=0.01)
+09:42:26 INFO airdrift: [strict_latency] origin 2014-10-01 seed 3: R->persistence C->ridge(alpha=0.01)
+09:42:44 INFO airdrift: [strict_latency] origin 2014-10-01 seed 4: R->ridge(alpha=0.01) C->ridge(alpha=0.01)
+09:43:02 INFO airdrift: [strict_latency] origin 2015-01-01 seed 0: R->persistence C->tree(max_depth=12,min_samples_leaf=40)
+09:43:19 INFO airdrift: [strict_latency] origin 2015-01-01 seed 1: R->ridge(alpha=0.01) C->tree(max_depth=12,min_samples_leaf=80)
+09:43:37 INFO airdrift: [strict_latency] origin 2015-01-01 seed 2: R->ridge(alpha=10) C->persistence
+09:43:54 INFO airdrift: [strict_latency] origin 2015-01-01 seed 3: R->ridge(alpha=0.01) C->persistence
+09:44:13 INFO airdrift: [strict_latency] origin 2015-01-01 seed 4: R->persistence C->persistence
+09:44:31 INFO airdrift: [strict_latency] origin 2015-04-01 seed 0: R->persistence C->tree(max_depth=6,min_samples_leaf=20)
+09:44:49 INFO airdrift: [strict_latency] origin 2015-04-01 seed 1: R->ridge(alpha=0.01) C->persistence
+09:45:07 INFO airdrift: [strict_latency] origin 2015-04-01 seed 2: R->ridge(alpha=0.01) C->persistence
+09:45:25 INFO airdrift: [strict_latency] origin 2015-04-01 seed 3: R->persistence C->tree(max_depth=12,min_samples_leaf=80)
+09:45:44 INFO airdrift: [strict_latency] origin 2015-04-01 seed 4: R->ridge(alpha=0.01) C->tree(max_depth=6,min_samples_leaf=20)
+09:46:02 INFO airdrift: [strict_latency] origin 2015-07-01 seed 0: R->tree(max_depth=6,min_samples_leaf=40) C->persistence
+09:46:19 INFO airdrift: [strict_latency] origin 2015-07-01 seed 1: R->tree(max_depth=12,min_samples_leaf=80) C->tree(max_depth=18,min_samples_leaf=80)
+09:46:36 INFO airdrift: [strict_latency] origin 2015-07-01 seed 2: R->ridge(alpha=0.01) C->persistence
+09:46:54 INFO airdrift: [strict_latency] origin 2015-07-01 seed 3: R->ridge(alpha=0.01) C->persistence
+09:47:12 INFO airdrift: [strict_latency] origin 2015-07-01 seed 4: R->persistence C->persistence
+09:47:29 INFO airdrift: [strict_latency] origin 2015-10-01 seed 0: R->ridge(alpha=0.01) C->persistence
+09:47:47 INFO airdrift: [strict_latency] origin 2015-10-01 seed 1: R->tree(max_depth=6,min_samples_leaf=20) C->persistence
+09:48:06 INFO airdrift: [strict_latency] origin 2015-10-01 seed 2: R->ridge(alpha=0.01) C->persistence
+09:48:24 INFO airdrift: [strict_latency] origin 2015-10-01 seed 3: R->ridge(alpha=0.01) C->persistence
+09:48:42 INFO airdrift: [strict_latency] origin 2015-10-01 seed 4: R->persistence C->persistence
+09:48:46 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_timeline.png
+09:48:46 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_validation_vs_future.png
+09:48:46 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_selection_frequency.png
+09:48:46 INFO airdrift: === step exploratory ===
+09:48:56 INFO airdrift: exploratory seed 0 done
+09:49:04 INFO airdrift: exploratory seed 1 done
+09:49:12 INFO airdrift: exploratory seed 2 done
+09:49:19 INFO airdrift: exploratory seed 3 done
+09:49:27 INFO airdrift: exploratory seed 4 done
+09:49:28 INFO airdrift: === step uncertainty ===
+09:49:32 INFO airdrift: bootstrap: 330 estimates
+09:49:33 INFO airdrift: subgroup errors: 504 rows
+09:49:34 INFO airdrift: === step report ===
+09:49:34 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\e1_model_comparison_primary.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\e1_model_comparison_strict_latency.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_timeline.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_validation_vs_future.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h1_selection_frequency.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h2_b1_windows.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\h2_b2_paired_differences.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\learning_curves.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_error_vs_delta.png
+09:49:35 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_ridge_coef_paths.png
+09:49:36 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_tree_complexity.png
+09:49:36 INFO airdrift: figure P:\TMU SEM FALL\DS8002 ML\New folder\results\REAL_UCI\figures\diag_knn_distances.png
+09:49:36 INFO airdrift: report tables + methods draft written; pending sources: none
+09:49:37 INFO airdrift: wrote P:\TMU SEM FALL\DS8002 ML\New folder\docs\results_draft.md (0 pending)
+09:49:39 INFO airdrift: report: P:\TMU SEM FALL\DS8002 ML\New folder\docs\final_report.html ; pdf: P:\TMU SEM FALL\DS8002 ML\New folder\docs\final_report.pdf
+09:49:41 INFO airdrift: slides: P:\TMU SEM FALL\DS8002 ML\New folder\deliverables\DS8002_project_slides_Patel_Katepalli.pdf ; script: docs/video_script.md
+09:49:41 INFO airdrift: === step zip ===
+09:49:43 INFO airdrift: zip: P:\TMU SEM FALL\DS8002 ML\New folder\deliverables\DS8002_project_code_Patel_Katepalli.zip
+09:49:43 INFO airdrift: done: {'download': 11.4, 'audit': 2.3, 'features': 3.8, 'tests': 8.0, 'analysis': 5.8, 'tuning': 137.7, 'h1': 513.6, 'h2': 57.2, 'curves': 12.2, 'diagnostics': 10.2, 'sensitivity': 598.8, 'exploratory': 42.1, 'uncertainty': 5.3, 'report': 7.7, 'zip': 1.4}
+NOTE: final_test_manifest.json exists (locked test was run separately by the team).
+clean reproduction OK; deliverables/ built
